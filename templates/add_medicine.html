@@ -1,0 +1,96 @@
+{% extends "base.html" %}
+
+{% block title %}Thêm thuốc mới{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-lg-8 mx-auto">
+        <div class="card shadow">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0">
+                    <i class="fas fa-pills me-2"></i>Thêm thuốc mới
+                </h4>
+            </div>
+            <div class="card-body">
+                <form method="POST" enctype="multipart/form-data">
+                    <div class="mb-3">
+                        <label for="name" class="form-label">Tên thuốc *</label>
+                        <input type="text" class="form-control" id="name" name="name" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="description" class="form-label">Mô tả</label>
+                        <textarea class="form-control" id="description" name="description" rows="3" 
+                                  placeholder="Mô tả chung về thuốc..."></textarea>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="ingredients" class="form-label">Thành phần</label>
+                        <textarea class="form-control" id="ingredients" name="ingredients" rows="3"
+                                  placeholder="Liệt kê các thành phần chính..."></textarea>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="usage_instructions" class="form-label">Cách sử dụng</label>
+                        <textarea class="form-control" id="usage_instructions" name="usage_instructions" rows="3"
+                                  placeholder="Hướng dẫn sử dụng thuốc..."></textarea>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="side_effects" class="form-label">Tác dụng phụ</label>
+                        <textarea class="form-control" id="side_effects" name="side_effects" rows="3"
+                                  placeholder="Các tác dụng phụ có thể xảy ra..."></textarea>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="image" class="form-label">Hình ảnh thuốc *</label>
+                        <input type="file" class="form-control" id="image" name="image" 
+                               accept="image/*" required>
+                        <div class="form-text">Chọn hình ảnh rõ nét của thuốc (JPG, PNG, GIF, BMP)</div>
+                    </div>
+
+                    <div class="mb-3" id="imagePreview" style="display: none;">
+                        <label class="form-label">Xem trước:</label>
+                        <div>
+                            <img id="previewImg" class="img-fluid rounded shadow" style="max-height: 200px;">
+                        </div>
+                    </div>
+
+                    <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                        <a href="{{ url_for('admin') }}" class="btn btn-secondary me-md-2">
+                            <i class="fas fa-arrow-left me-1"></i>Quay lại
+                        </a>
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-save me-1"></i>Lưu thuốc
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const imageInput = document.getElementById('image');
+    const imagePreview = document.getElementById('imagePreview');
+    const previewImg = document.getElementById('previewImg');
+
+    imageInput.addEventListener('change', function(e) {
+        const file = e.target.files[0];
+        if (file) {
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                previewImg.src = e.target.result;
+                imagePreview.style.display = 'block';
+            };
+            reader.readAsDataURL(file);
+        } else {
+            imagePreview.style.display = 'none';
+        }
+    });
+});
+</script>
+{% endblock %}

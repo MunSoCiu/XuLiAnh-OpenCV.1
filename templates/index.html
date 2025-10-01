@@ -1,0 +1,224 @@
+{% extends "base.html" %}
+
+{% block title %}Nhận dạng thuốc - Trang chủ{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-lg-8 mx-auto">
+        <div class="text-center mb-5">
+            <h1 class="display-4 text-primary">
+                <i class="fas fa-camera me-3"></i>
+                Nhận dạng thuốc bằng hình ảnh
+            </h1>
+            <p class="lead">Tải lên hình ảnh thuốc để nhận dạng và tìm hiểu thông tin về bệnh phù hợp</p>
+        </div>
+
+        <div class="card shadow-lg">
+            <div class="card-body p-5">
+                <form id="recognitionForm" enctype="multipart/form-data">
+                    <div class="mb-4">
+                        <label for="imageInput" class="form-label h5">
+                            <i class="fas fa-image me-2"></i>Chọn hình ảnh thuốc
+                        </label>
+                        <input type="file" class="form-control form-control-lg" id="imageInput" 
+                               accept="image/*" required>
+                        <div class="form-text">Hỗ trợ các định dạng: JPG, PNG, GIF, BMP</div>
+                    </div>
+
+                    <div class="mb-4" id="imagePreview" style="display: none;">
+                        <h6>Xem trước hình ảnh:</h6>
+                        <img id="previewImg" class="img-fluid rounded shadow" style="max-height: 300px;">
+                    </div>
+
+                    <div class="text-center">
+                        <button type="submit" class="btn btn-primary btn-lg px-5" id="recognizeBtn">
+                            <i class="fas fa-search me-2"></i>Nhận dạng thuốc
+                        </button>
+                    </div>
+                </form>
+
+                <div id="loadingSpinner" class="text-center mt-4" style="display: none;">
+                    <div class="spinner-border text-primary" role="status">
+                        <span class="visually-hidden">Đang xử lý...</span>
+                    </div>
+                    <p class="mt-2">Đang phân tích hình ảnh...</p>
+                </div>
+
+                <div id="results" class="mt-5" style="display: none;">
+                    <hr>
+                    <h3 class="text-success mb-4">
+                        <i class="fas fa-check-circle me-2"></i>Kết quả nhận dạng
+                    </h3>
+                    
+                    <div id="medicineInfo" class="card mb-4">
+                        <div class="card-header bg-info text-white">
+                            <h5 class="mb-0">
+                                <i class="fas fa-pills me-2"></i>Thông tin thuốc
+                            </h5>
+                        </div>
+                        <div class="card-body" id="medicineDetails">
+                            <!-- Medicine details will be populated here -->
+                        </div>
+                    </div>
+
+                    <div id="diseaseInfo" class="card">
+                        <div class="card-header bg-warning text-dark">
+                            <h5 class="mb-0">
+                                <i class="fas fa-stethoscope me-2"></i>Bệnh phù hợp
+                            </h5>
+                        </div>
+                        <div class="card-body" id="diseaseDetails">
+                            <!-- Disease details will be populated here -->
+                        </div>
+                    </div>
+                </div>
+
+                <div id="noResults" class="alert alert-warning mt-4" style="display: none;">
+                    <h5><i class="fas fa-exclamation-triangle me-2"></i>Không tìm thấy kết quả</h5>
+                    <p class="mb-0">Không thể nhận dạng thuốc từ hình ảnh này. Vui lòng thử với hình ảnh rõ nét hơn hoặc liên hệ quản trị viên để thêm thuốc mới vào hệ thống.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="row mt-5">
+            <div class="col-md-4">
+                <div class="card h-100 text-center">
+                    <div class="card-body">
+                        <i class="fas fa-upload fa-3x text-primary mb-3"></i>
+                        <h5>Tải lên hình ảnh</h5>
+                        <p class="text-muted">Chọn hình ảnh thuốc từ thiết bị của bạn</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card h-100 text-center">
+                    <div class="card-body">
+                        <i class="fas fa-brain fa-3x text-success mb-3"></i>
+                        <h5>AI phân tích</h5>
+                        <p class="text-muted">Hệ thống sử dụng AI để nhận dạng thuốc</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card h-100 text-center">
+                    <div class="card-body">
+                        <i class="fas fa-info-circle fa-3x text-info mb-3"></i>
+                        <h5>Thông tin chi tiết</h5>
+                        <p class="text-muted">Nhận thông tin thuốc và bệnh phù hợp</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const form = document.getElementById('recognitionForm');
+    const imageInput = document.getElementById('imageInput');
+    const imagePreview = document.getElementById('imagePreview');
+    const previewImg = document.getElementById('previewImg');
+    const loadingSpinner = document.getElementById('loadingSpinner');
+    const results = document.getElementById('results');
+    const noResults = document.getElementById('noResults');
+    const recognizeBtn = document.getElementById('recognizeBtn');
+
+    // Image preview
+    imageInput.addEventListener('change', function(e) {
+        const file = e.target.files[0];
+        if (file) {
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                previewImg.src = e.target.result;
+                imagePreview.style.display = 'block';
+            };
+            reader.readAsDataURL(file);
+        } else {
+            imagePreview.style.display = 'none';
+        }
+    });
+
+    // Form submission
+    form.addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        const formData = new FormData();
+        const imageFile = imageInput.files[0];
+        
+        if (!imageFile) {
+            alert('Vui lòng chọn hình ảnh!');
+            return;
+        }
+
+        formData.append('image', imageFile);
+
+        // Show loading
+        loadingSpinner.style.display = 'block';
+        results.style.display = 'none';
+        noResults.style.display = 'none';
+        recognizeBtn.disabled = true;
+
+        // Send request
+        fetch('/recognize', {
+            method: 'POST',
+            body: formData
+        })
+        .then(response => response.json())
+        .then(data => {
+            loadingSpinner.style.display = 'none';
+            recognizeBtn.disabled = false;
+
+            if (data.success) {
+                displayResults(data);
+                results.style.display = 'block';
+            } else {
+                noResults.style.display = 'block';
+                if (data.message) {
+                    noResults.querySelector('p').textContent = data.message;
+                }
+            }
+        })
+        .catch(error => {
+            console.error('Error:', error);
+            loadingSpinner.style.display = 'none';
+            recognizeBtn.disabled = false;
+            alert('Có lỗi xảy ra khi xử lý hình ảnh!');
+        });
+    });
+
+    function displayResults(data) {
+        const medicineDetails = document.getElementById('medicineDetails');
+        const diseaseDetails = document.getElementById('diseaseDetails');
+
+        // Display medicine information
+        medicineDetails.innerHTML = `
+            <h6 class="text-primary">${data.medicine.name}</h6>
+            <p><strong>Độ tương đồng:</strong> ${data.medicine.similarity}%</p>
+            <p><strong>Mô tả:</strong> ${data.medicine.description || 'Không có thông tin'}</p>
+            <p><strong>Thành phần:</strong> ${data.medicine.ingredients || 'Không có thông tin'}</p>
+            <p><strong>Cách sử dụng:</strong> ${data.medicine.usage_instructions || 'Không có thông tin'}</p>
+            <p><strong>Tác dụng phụ:</strong> ${data.medicine.side_effects || 'Không có thông tin'}</p>
+        `;
+
+        // Display disease information
+        if (data.diseases && data.diseases.length > 0) {
+            let diseaseHtml = '';
+            data.diseases.forEach(disease => {
+                diseaseHtml += `
+                    <div class="mb-3 p-3 border rounded">
+                        <h6 class="text-warning">${disease.name}</h6>
+                        <p><strong>Triệu chứng:</strong> ${disease.symptoms || 'Không có thông tin'}</p>
+                        <p><strong>Mô tả:</strong> ${disease.description || 'Không có thông tin'}</p>
+                    </div>
+                `;
+            });
+            diseaseDetails.innerHTML = diseaseHtml;
+        } else {
+            diseaseDetails.innerHTML = '<p class="text-muted">Không có thông tin về bệnh phù hợp.</p>';
+        }
+    }
+});
+</script>
+{% endblock %}

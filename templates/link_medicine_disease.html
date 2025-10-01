@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+
+{% block title %}Liên kết thuốc - bệnh{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-lg-8 mx-auto">
+        <div class="card shadow">
+            <div class="card-header bg-info text-white">
+                <h4 class="mb-0">
+                    <i class="fas fa-link me-2"></i>Liên kết thuốc - bệnh
+                </h4>
+            </div>
+            <div class="card-body">
+                <form method="POST">
+                    <div class="mb-3">
+                        <label for="medicine_id" class="form-label">Chọn thuốc *</label>
+                        <select class="form-select" id="medicine_id" name="medicine_id" required>
+                            <option value="">-- Chọn thuốc --</option>
+                            {% for medicine in medicines %}
+                                <option value="{{ medicine[0] }}">{{ medicine[1] }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="disease_id" class="form-label">Chọn bệnh *</label>
+                        <select class="form-select" id="disease_id" name="disease_id" required>
+                            <option value="">-- Chọn bệnh --</option>
+                            {% for disease in diseases %}
+                                <option value="{{ disease[0] }}">{{ disease[1] }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="effectiveness_score" class="form-label">Điểm hiệu quả (0.0 - 1.0)</label>
+                        <input type="number" class="form-control" id="effectiveness_score" 
+                               name="effectiveness_score" min="0" max="1" step="0.1" value="1.0">
+                        <div class="form-text">
+                            Đánh giá mức độ hiệu quả của thuốc đối với bệnh (1.0 = rất hiệu quả, 0.1 = ít hiệu quả)
+                        </div>
+                    </div>
+
+                    <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                        <a href="{{ url_for('admin') }}" class="btn btn-secondary me-md-2">
+                            <i class="fas fa-arrow-left me-1"></i>Quay lại
+                        </a>
+                        <button type="submit" class="btn btn-info">
+                            <i class="fas fa-link me-1"></i>Tạo liên kết
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

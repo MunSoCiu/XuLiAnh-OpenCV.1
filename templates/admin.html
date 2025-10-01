@@ -1,0 +1,124 @@
+{% extends "base.html" %}
+
+{% block title %}Quản trị hệ thống{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-12">
+        <h1 class="mb-4">
+            <i class="fas fa-cog me-2"></i>Quản trị hệ thống
+        </h1>
+        
+        <div class="row">
+            <div class="col-md-6 col-lg-4 mb-4">
+                <div class="card h-100">
+                    <div class="card-body text-center">
+                        <i class="fas fa-pills fa-3x text-primary mb-3"></i>
+                        <h5 class="card-title">Thêm thuốc mới</h5>
+                        <p class="card-text">Thêm thông tin thuốc và hình ảnh vào cơ sở dữ liệu</p>
+                        <a href="{{ url_for('add_medicine') }}" class="btn btn-primary">
+                            <i class="fas fa-plus me-1"></i>Thêm thuốc
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-6 col-lg-4 mb-4">
+                <div class="card h-100">
+                    <div class="card-body text-center">
+                        <i class="fas fa-list fa-3x text-primary mb-3"></i>
+                        <h5 class="card-title">Quản lý thuốc</h5>
+                        <p class="card-text">Xem, chỉnh sửa và xóa thông tin thuốc</p>
+                        <a href="{{ url_for('manage_medicines') }}" class="btn btn-primary">
+                            <i class="fas fa-cog me-1"></i>Quản lý thuốc
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-6 col-lg-4 mb-4">
+                <div class="card h-100">
+                    <div class="card-body text-center">
+                        <i class="fas fa-stethoscope fa-3x text-success mb-3"></i>
+                        <h5 class="card-title">Thêm bệnh mới</h5>
+                        <p class="card-text">Thêm thông tin về các loại bệnh và triệu chứng</p>
+                        <a href="{{ url_for('add_disease') }}" class="btn btn-success">
+                            <i class="fas fa-plus me-1"></i>Thêm bệnh
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-6 col-lg-4 mb-4">
+                <div class="card h-100">
+                    <div class="card-body text-center">
+                        <i class="fas fa-list fa-3x text-success mb-3"></i>
+                        <h5 class="card-title">Quản lý bệnh</h5>
+                        <p class="card-text">Xem, chỉnh sửa và xóa thông tin bệnh</p>
+                        <a href="{{ url_for('manage_diseases') }}" class="btn btn-success">
+                            <i class="fas fa-cog me-1"></i>Quản lý bệnh
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-md-6 col-lg-4 mb-4">
+                <div class="card h-100">
+                    <div class="card-body text-center">
+                        <i class="fas fa-link fa-3x text-info mb-3"></i>
+                        <h5 class="card-title">Liên kết thuốc - bệnh</h5>
+                        <p class="card-text">Tạo mối liên kết giữa thuốc và bệnh phù hợp</p>
+                        <a href="{{ url_for('link_medicine_disease') }}" class="btn btn-info">
+                            <i class="fas fa-link me-1"></i>Tạo liên kết
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row mt-4">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="mb-0">
+                            <i class="fas fa-info-circle me-2"></i>Hướng dẫn sử dụng
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <h6><i class="fas fa-pills me-2 text-primary"></i>Thêm thuốc:</h6>
+                                <ul class="list-unstyled ms-3">
+                                    <li>• Nhập đầy đủ thông tin thuốc</li>
+                                    <li>• Tải lên hình ảnh rõ nét</li>
+                                    <li>• Hệ thống sẽ tự động trích xuất đặc trưng</li>
+                                </ul>
+                                
+                                <h6><i class="fas fa-stethoscope me-2 text-success"></i>Thêm bệnh:</h6>
+                                <ul class="list-unstyled ms-3">
+                                    <li>• Mô tả chi tiết triệu chứng</li>
+                                    <li>• Cung cấp thông tin bệnh chính xác</li>
+                                    <li>• Sử dụng thuật ngữ y khoa phù hợp</li>
+                                </ul>
+                            </div>
+                            <div class="col-md-6">
+                                <h6><i class="fas fa-link me-2 text-info"></i>Liên kết thuốc - bệnh:</h6>
+                                <ul class="list-unstyled ms-3">
+                                    <li>• Chọn thuốc và bệnh phù hợp</li>
+                                    <li>• Đánh giá mức độ hiệu quả (0-1)</li>
+                                    <li>• Tạo nhiều liên kết cho một thuốc</li>
+                                </ul>
+                                
+                                <div class="alert alert-warning mt-3">
+                                    <i class="fas fa-exclamation-triangle me-2"></i>
+                                    <strong>Lưu ý:</strong> Đảm bảo cơ sở dữ liệu MySQL đang chạy và cấu hình kết nối đúng.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

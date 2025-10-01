@@ -1,0 +1,110 @@
+{% extends "base.html" %}
+
+{% block title %}Chỉnh sửa thuốc{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-lg-8 mx-auto">
+        <div class="card shadow">
+            <div class="card-header bg-warning text-dark">
+                <h4 class="mb-0">
+                    <i class="fas fa-edit me-2"></i>Chỉnh sửa thuốc: {{ medicine.name }}
+                </h4>
+            </div>
+            <div class="card-body">
+                <form method="POST" enctype="multipart/form-data">
+                    <div class="mb-3">
+                        <label for="name" class="form-label">Tên thuốc *</label>
+                        <input type="text" class="form-control" id="name" name="name" 
+                               value="{{ medicine.name }}" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="description" class="form-label">Mô tả</label>
+                        <textarea class="form-control" id="description" name="description" rows="3" 
+                                  placeholder="Mô tả chung về thuốc...">{{ medicine.description or '' }}</textarea>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="ingredients" class="form-label">Thành phần</label>
+                        <textarea class="form-control" id="ingredients" name="ingredients" rows="3"
+                                  placeholder="Liệt kê các thành phần chính...">{{ medicine.ingredients or '' }}</textarea>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="usage_instructions" class="form-label">Cách sử dụng</label>
+                        <textarea class="form-control" id="usage_instructions" name="usage_instructions" rows="3"
+                                  placeholder="Hướng dẫn sử dụng thuốc...">{{ medicine.usage_instructions or '' }}</textarea>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="side_effects" class="form-label">Tác dụng phụ</label>
+                        <textarea class="form-control" id="side_effects" name="side_effects" rows="3"
+                                  placeholder="Các tác dụng phụ có thể xảy ra...">{{ medicine.side_effects or '' }}</textarea>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Hình ảnh hiện tại</label>
+                        {% if medicine.image_path %}
+                        <div class="mb-2">
+                            <img src="{{ url_for('static', filename=medicine.image_path.replace('static/', '')) }}" 
+                                 class="img-fluid rounded shadow" style="max-height: 200px;" alt="{{ medicine.name }}">
+                        </div>
+                        {% else %}
+                        <div class="alert alert-info">
+                            <i class="fas fa-info-circle me-2"></i>Chưa có hình ảnh
+                        </div>
+                        {% endif %}
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="image" class="form-label">Thay đổi hình ảnh (tùy chọn)</label>
+                        <input type="file" class="form-control" id="image" name="image" accept="image/*">
+                        <div class="form-text">Để trống nếu không muốn thay đổi hình ảnh</div>
+                    </div>
+
+                    <div class="mb-3" id="imagePreview" style="display: none;">
+                        <label class="form-label">Xem trước hình ảnh mới:</label>
+                        <div>
+                            <img id="previewImg" class="img-fluid rounded shadow" style="max-height: 200px;">
+                        </div>
+                    </div>
+
+                    <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                        <a href="{{ url_for('manage_medicines') }}" class="btn btn-secondary me-md-2">
+                            <i class="fas fa-arrow-left me-1"></i>Quay lại
+                        </a>
+                        <button type="submit" class="btn btn-warning">
+                            <i class="fas fa-save me-1"></i>Cập nhật thuốc
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const imageInput = document.getElementById('image');
+    const imagePreview = document.getElementById('imagePreview');
+    const previewImg = document.getElementById('previewImg');
+
+    imageInput.addEventListener('change', function(e) {
+        const file = e.target.files[0];
+        if (file) {
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                previewImg.src = e.target.result;
+                imagePreview.style.display = 'block';
+            };
+            reader.readAsDataURL(file);
+        } else {
+            imagePreview.style.display = 'none';
+        }
+    });
+});
+</script>
+{% endblock %}
